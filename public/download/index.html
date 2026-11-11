@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Light-only: keeps Chrome's auto-dark from inverting the store badges. -->
+  <meta name="color-scheme" content="only light" />
+  <title>Get Photo Gotcha</title>
+  <meta name="description"
+    content="Photo Gotcha paints your photos into a polaroid moment. Try it in your browser, or get the app on the App Store and Google Play." />
+  <link rel="canonical" href="https://sparklingwill.com/download/" />
+  <meta name="apple-itunes-app" content="app-id=6801330867" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sparklingwill.com/download/" />
+  <meta property="og:title" content="Get Photo Gotcha" />
+  <meta property="og:description"
+    content="Photo Gotcha paints your photos into a polaroid moment. Try it in your browser, or get the app on the App Store and Google Play." />
+  <meta property="og:image" content="https://sparklingwill.com/img/result-polaroid.jpg" />
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://sparklingwill.com/download/" />
+  <meta property="twitter:title" content="Get Photo Gotcha" />
+  <meta property="twitter:description"
+    content="Photo Gotcha paints your photos into a polaroid moment. Try it in your browser, or get the app on the App Store and Google Play." />
+  <meta property="twitter:image" content="https://sparklingwill.com/img/result-polaroid.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="/pixel.js"></script>
+
+  <!--
+    The shareable "get the app" page for ads, bios and posts: the result, plus
+    all three ways in. Unlike /get it never redirects. Platform detection
+    mirrors platformFor in src/install.js and only names the ViewContent
+    event; the badges stay in Apple's required order (App Store first) on
+    every device. ?ref / ?pt / ?ct / ?mt follow /get's rules.
+  -->
+  <script>
+    (function () {
+      var ua = (navigator.userAgent || '').toLowerCase();
+      var touch = navigator.maxTouchPoints || 0;
+      var android = /android/.test(ua);
+      // iPadOS 13+ reports a desktop Safari UA; the touch points give it away.
+      var ios = !android && (/iphone|ipod|ipad/.test(ua) || (/macintosh/.test(ua) && touch > 1));
+
+      if (typeof swTrack === 'function') {
+        swTrack('ViewContent', { content_name: 'download_' + (android ? 'android' : ios ? 'ios' : 'desktop') });
+      }
+
+      // Delegated and fire-and-forget: navigation is never held for the pixel.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-track]');
+        if (a && typeof swTrack === 'function') swTrack('ClickButton', { content_name: a.getAttribute('data-track') });
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var params = new URLSearchParams(location.search);
+        var play = document.getElementById('play-link');
+        var ref = params.get('ref');
+        if (play && ref && /^[A-Za-z0-9]{4,16}$/.test(ref)) {
+          play.href += '&referrer=' + encodeURIComponent('ref=' + ref.toUpperCase());
+        }
+        var apple = new URLSearchParams();
+        ['pt', 'ct', 'mt'].forEach(function (k) {
+          var v = params.get(k);
+          if (v) apple.set(k, v);
+        });
+        var q = apple.toString();
+        var as = document.getElementById('app-store-link');
+        if (as && q) as.href += '?' + q;
+      });
+    })();
+  </script>
+
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --frame: #fffdf8;
+      --ink: #26221c;
+      --ink-soft: #6f6557;
+      --vermilion: #b8432e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 2.2rem 16px 2rem;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', serif;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    main { max-width: 26rem; margin: 0 auto; }
+    p { margin: 0; }
+
+    .kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 11vw, 3.6rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      margin: 0.3rem 0 0.1rem;
+    }
+
+    .tagline { font-size: 1.25rem; color: var(--vermilion); }
+
+    figure { margin: 1.8rem auto 0; width: min(78%, 19rem); }
+
+    .polaroid {
+      background: var(--frame);
+      padding: 4% 4% 14%;
+      box-shadow: 0 10px 32px rgba(38, 34, 28, 0.2);
+      transform: rotate(-2deg);
+    }
+
+    .polaroid img { display: block; width: 100%; height: auto; }
+
+    figcaption {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .free { margin: 1.4rem 0 1.2rem; font-size: 1.05rem; }
+
+    .ctas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .pill {
+      display: inline-block;
+      border: 1px solid var(--vermilion);
+      background: var(--vermilion);
+      color: var(--frame);
+      border-radius: 999px;
+      padding: 0.6rem 1.8rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .pill:hover { filter: brightness(1.08); }
+
+    /* Official badges: artwork untouched, both 48px tall, 12px (1/4 height)
+       of clear space. They may wrap on narrow phones but never shrink. */
+    .store-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .store-badges a { display: block; line-height: 0; }
+    .store-badges a:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 4px; }
+    .store-badges img { display: block; height: 48px; width: auto; }
+
+    footer { margin-top: 2.4rem; font-size: 0.9rem; color: var(--ink-soft); }
+    footer a { color: inherit; margin: 0 0.4rem; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <p class="kicker">Sparklingwill presents</p>
+    <h1>Photo Gotcha</h1>
+    <p class="tagline">Your photos, painted into a moment.</p>
+
+    <figure>
+      <div class="polaroid">
+        <img src="/img/result-polaroid.jpg" alt="A polaroid generated by Photo Gotcha" width="750" height="1000"
+          loading="eager" />
+      </div>
+      <figcaption>generated by Photo Gotcha from two photos</figcaption>
+    </figure>
+
+    <p class="free">Free to start. Free credits when you sign up, no card needed.</p>
+
+    <div class="ctas">
+      <a class="pill" href="/app/" data-track="web_app">Try it in your browser</a>
+      <div class="store-badges">
+        <a id="app-store-link" href="https://apps.apple.com/us/app/photo-gotcha/id6801330867" data-track="app_store">
+          <img src="/img/badges/app-store-en.svg" alt="Download on the App Store" width="120" height="40" />
+        </a>
+        <a id="play-link" href="https://play.google.com/store/apps/details?id=com.sparklingwill.photogotcha"
+          data-track="google_play">
+          <img src="/img/badges/google-play-en.png" alt="Get it on Google Play" width="564" height="168" />
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="/">sparklingwill.com</a> <a href="/privacy.html">Privacy</a> <a href="/support.html">Support</a>
+  </footer>
+</body>
+
+</html>

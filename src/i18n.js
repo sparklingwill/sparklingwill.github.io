@@ -4,6 +4,8 @@ export const strings = {
     heroKicker: 'Sparklingwill presents',
     heroTagline: 'Your photos, painted into a moment.',
     heroSub: 'Upload a photo or two. Our AI studies their colors, then paints you back a moment worth keeping.',
+    // Store badge alt text (badgesFor in install.js): must match the words
+    // printed on that language's badge artwork.
     heroCta: 'Get it on Google Play',
     heroIosCta: 'Download on the App Store',
     installBody: 'Get the app — your credits work everywhere.',
@@ -50,7 +52,7 @@ export const strings = {
     heroKicker: 'Sparklingwill 出品',
     heroTagline: '一拍，一世界。',
     heroSub: '上传一两张照片，AI 读懂它们的色彩，为你绘出值得珍藏的一刻。',
-    heroCta: '在 Google Play 获取',
+    heroCta: '去 Google Play 下载',
     heroIosCta: '在 App Store 下载',
     installBody: '下载应用——积分全平台通用。',
     installCta: '安装',
@@ -96,8 +98,8 @@ export const strings = {
     heroKicker: 'Sparklingwill presenta',
     heroTagline: 'Tus fotos, pintadas en un instante.',
     heroSub: 'Sube una o dos fotos. Nuestra IA estudia sus colores y te devuelve un instante digno de guardar.',
-    heroCta: 'Descárgala en Google Play',
-    heroIosCta: 'Descárgala en la App Store',
+    heroCta: 'Disponible en Google Play',
+    heroIosCta: 'Consíguelo en el App Store',
     installBody: 'Descarga la app — tus créditos funcionan en todas partes.',
     installCta: 'Instalar',
     installDismiss: 'Cerrar',

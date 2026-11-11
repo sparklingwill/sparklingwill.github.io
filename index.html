@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Light-only: keeps Chrome's auto-dark from inverting the store badges. -->
+  <meta name="color-scheme" content="only light" />
   <title>Photo Gotcha — AI photo moments by Sparklingwill</title>
   <meta name="description"
     content="Photo Gotcha turns your photos into painted polaroid moments. Upload one or two photos, pick a style, pull the crank. Now on the App Store and Google Play." />
@@ -83,8 +85,11 @@
 
     <div class="cta-row">
       <a class="cta-pill cta-solid" href="/app/" data-i18n="heroWebCta">Try it in your browser</a>
-      <a class="cta-pill" href="https://apps.apple.com/us/app/photo-gotcha/id6801330867" target="_blank" rel="noopener" data-i18n="heroIosCta">Download on the App Store</a>
-      <a class="cta-pill" href="https://play.google.com/store/apps/details?id=com.sparklingwill.photogotcha" target="_blank" rel="noopener" data-i18n="heroCta">Get it on Google Play</a>
+    </div>
+    <!-- App Store first, per Apple's badge rules; src/alt follow the language (initStoreBadges). -->
+    <div class="store-badges">
+      <a href="https://apps.apple.com/us/app/photo-gotcha/id6801330867" target="_blank" rel="noopener"><img id="badge-app-store" src="/img/badges/app-store-en.svg" alt="Download on the App Store" width="120" height="40" /></a>
+      <a href="https://play.google.com/store/apps/details?id=com.sparklingwill.photogotcha" target="_blank" rel="noopener"><img id="badge-google-play" src="/img/badges/google-play-en.png" alt="Get it on Google Play" width="564" height="168" /></a>
     </div>
   </header>
 

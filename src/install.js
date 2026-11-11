@@ -1,12 +1,57 @@
 // Store links, the mobile install prompt, and the platform routing that /get
 // uses for ad traffic.
 
-import { t } from './i18n.js';
+import { t, strings, currentLang } from './i18n.js';
 
 export const APP_STORE_URL = 'https://apps.apple.com/us/app/photo-gotcha/id6801330867';
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.sparklingwill.photogotcha';
 
 const DISMISSED_KEY = 'sw-install-dismissed';
+
+// Official badge artwork per language, at its intrinsic size so the
+// width/height attributes reserve the right box before the image loads.
+const BADGE_FILES = {
+  en: { appStore: ['app-store-en.svg', 120, 40], play: ['google-play-en.png', 564, 168] },
+  zh: { appStore: ['app-store-zh.svg', 109, 40], play: ['google-play-zh.png', 646, 192] },
+  es: { appStore: ['app-store-es.svg', 120, 40], play: ['google-play-es.png', 646, 192] },
+};
+
+/**
+ * The store badges for a site language, falling back to English. Alt text
+ * comes from the i18n dictionary so the strings live in one place.
+ */
+export function badgesFor(lang) {
+  const code = Object.hasOwn(BADGE_FILES, lang) ? lang : 'en';
+  const files = BADGE_FILES[code];
+  const badge = ([file, width, height], alt) => ({ src: `/img/badges/${file}`, alt, width, height });
+  return {
+    appStore: badge(files.appStore, strings[code].heroIosCta),
+    play: badge(files.play, strings[code].heroCta),
+  };
+}
+
+/**
+ * Swap the hero's badges to the current language. Applied once now because
+ * initI18n has already fired its first sw:langchange before this runs.
+ */
+export function initStoreBadges() {
+  const appStore = document.getElementById('badge-app-store');
+  const play = document.getElementById('badge-google-play');
+  if (!appStore || !play) return;
+  const set = (img, b) => {
+    img.src = b.src;
+    img.alt = b.alt;
+    img.width = b.width;
+    img.height = b.height;
+  };
+  const update = (lang) => {
+    const b = badgesFor(lang);
+    set(appStore, b.appStore);
+    set(play, b.play);
+  };
+  update(currentLang());
+  document.addEventListener('sw:langchange', (e) => update(e.detail.lang));
+}
 
 /**
  * Which store a visitor belongs in: 'ios', 'android', or null for desktop and

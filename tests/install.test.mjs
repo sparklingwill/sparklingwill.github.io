@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  platformFor, storeUrlFor, usesAppleSmartBanner, shouldPrompt,
+  platformFor, storeUrlFor, usesAppleSmartBanner, shouldPrompt, badgesFor,
   APP_STORE_URL, PLAY_STORE_URL,
 } from '../src/install.js';
 
@@ -57,4 +57,32 @@ test('we prompt only where ours is the only banner', () => {
 test('a dismissal is respected', () => {
   assert.equal(shouldPrompt(UA.androidChrome, 0, true), false);
   assert.equal(shouldPrompt(UA.iphoneChrome, 0, true), false);
+});
+
+test('each language gets its own badge artwork and matching alt text', () => {
+  const expected = {
+    en: ['Download on the App Store', 'Get it on Google Play'],
+    zh: ['在 App Store 下载', '去 Google Play 下载'],
+    es: ['Consíguelo en el App Store', 'Disponible en Google Play'],
+  };
+  for (const [lang, [appAlt, playAlt]] of Object.entries(expected)) {
+    const b = badgesFor(lang);
+    assert.equal(b.appStore.src, `/img/badges/app-store-${lang}.svg`);
+    assert.equal(b.play.src, `/img/badges/google-play-${lang}.png`);
+    assert.equal(b.appStore.alt, appAlt);
+    assert.equal(b.play.alt, playAlt);
+  }
+});
+
+test('badge sizes are the artwork’s intrinsic ones', () => {
+  assert.deepEqual([badgesFor('en').appStore.width, badgesFor('en').appStore.height], [120, 40]);
+  assert.deepEqual([badgesFor('es').appStore.width, badgesFor('es').appStore.height], [120, 40]);
+  assert.deepEqual([badgesFor('zh').appStore.width, badgesFor('zh').appStore.height], [109, 40]);
+  assert.deepEqual([badgesFor('en').play.width, badgesFor('en').play.height], [564, 168]);
+  assert.deepEqual([badgesFor('zh').play.width, badgesFor('zh').play.height], [646, 192]);
+});
+
+test('an unknown language falls back to the English badges', () => {
+  assert.deepEqual(badgesFor('fr'), badgesFor('en'));
+  assert.deepEqual(badgesFor(undefined), badgesFor('en'));
 });

@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Light-only: keeps Chrome's auto-dark from inverting the store badges. -->
+  <meta name="color-scheme" content="only light" />
   <title>Get Photo Gotcha</title>
   <!-- A routing hop, not a page: keep it out of search results. -->
   <meta name="robots" content="noindex, nofollow" />
@@ -104,19 +106,32 @@
     }
 
     a {
-      display: inline-block;
-      border: 1px solid #b8432e;
       color: #b8432e;
-      border-radius: 999px;
-      padding: 0.5rem 1.4rem;
-      text-decoration: none;
     }
 
-    .links {
+    /* Official badges: artwork untouched, both 48px tall, App Store first,
+       12px (1/4 height) of clear space. They may wrap but never shrink. */
+    .store-badges {
       display: flex;
-      gap: 0.7rem;
+      gap: 12px;
       flex-wrap: wrap;
       justify-content: center;
+    }
+
+    .store-badges a {
+      display: block;
+      line-height: 0;
+    }
+
+    .store-badges a:focus-visible {
+      outline: 2px solid #b8432e;
+      outline-offset: 4px;
+    }
+
+    .store-badges img {
+      display: block;
+      height: 48px;
+      width: auto;
     }
   </style>
 </head>
@@ -125,11 +140,13 @@
   <!-- Seen only if the redirect cannot run: no JavaScript, or it was slow. -->
   <h1>Photo Gotcha</h1>
   <p>Taking you to the store&hellip;</p>
-  <div class="links">
-    <a href="https://apps.apple.com/us/app/photo-gotcha/id6801330867">App Store</a>
-    <a href="https://play.google.com/store/apps/details?id=com.sparklingwill.photogotcha">Google Play</a>
-    <a href="https://sparklingwill.com/">sparklingwill.com</a>
+  <div class="store-badges">
+    <a href="https://apps.apple.com/us/app/photo-gotcha/id6801330867"><img src="/img/badges/app-store-en.svg"
+        alt="Download on the App Store" width="120" height="40" /></a>
+    <a href="https://play.google.com/store/apps/details?id=com.sparklingwill.photogotcha"><img
+        src="/img/badges/google-play-en.png" alt="Get it on Google Play" width="564" height="168" /></a>
   </div>
+  <p><a href="https://sparklingwill.com/">sparklingwill.com</a></p>
 </body>
 
 </html>

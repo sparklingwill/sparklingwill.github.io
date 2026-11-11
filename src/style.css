@@ -300,6 +300,32 @@ a.cta-pill {
   filter: brightness(1.08);
 }
 
+/* Official badges: artwork untouched, both 48px tall, 12px (1/4 height) of
+   clear space. They may wrap on narrow phones but never shrink. */
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.store-badges a {
+  display: block;
+  line-height: 0;
+}
+
+.store-badges a:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 4px;
+}
+
+.store-badges img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
 /* ---- mobile install prompt ---- */
 .install-bar {
   position: fixed;

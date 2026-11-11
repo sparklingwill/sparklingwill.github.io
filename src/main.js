@@ -1,9 +1,10 @@
 import './style.css';
 import { initI18n, t } from './i18n.js';
 import { startPaintLoop, drawStatic } from './paint-engine.js';
-import { initInstallPrompt } from './install.js';
+import { initInstallPrompt, initStoreBadges } from './install.js';
 
 initI18n();
+initStoreBadges();
 initInstallPrompt();
 
 // Report store and "try in browser" clicks to the ad pixel (see
