@@ -429,6 +429,13 @@ main h2::after {
   margin-bottom: 2.2rem;
 }
 
+.gallery-note {
+  margin-top: 1.6rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
 .tpl-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
