@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="only light" />
   <title>Get Photo Gotcha</title>
   <meta name="description"
-    content="Photo Gotcha paints your photos into a polaroid moment. Try it in your browser, or get the app on the App Store and Google Play." />
+    content="14+ editorial styles. No prompts. No subscription required. Free credits to start. Get Photo Gotcha on the App Store and Google Play, or try it in your browser." />
   <link rel="canonical" href="https://sparklingwill.com/download/" />
   <meta name="apple-itunes-app" content="app-id=6801330867" />
 
@@ -16,14 +16,14 @@
   <meta property="og:url" content="https://sparklingwill.com/download/" />
   <meta property="og:title" content="Get Photo Gotcha" />
   <meta property="og:description"
-    content="Photo Gotcha paints your photos into a polaroid moment. Try it in your browser, or get the app on the App Store and Google Play." />
-  <meta property="og:image" content="https://sparklingwill.com/img/result-polaroid.jpg" />
+    content="14+ editorial styles. No prompts. No subscription required. Free credits to start. Get Photo Gotcha on the App Store and Google Play, or try it in your browser." />
+  <meta property="og:image" content="https://sparklingwill.com/img/show-snow.jpg" />
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://sparklingwill.com/download/" />
   <meta property="twitter:title" content="Get Photo Gotcha" />
   <meta property="twitter:description"
-    content="Photo Gotcha paints your photos into a polaroid moment. Try it in your browser, or get the app on the App Store and Google Play." />
-  <meta property="twitter:image" content="https://sparklingwill.com/img/result-polaroid.jpg" />
+    content="14+ editorial styles. No prompts. No subscription required. Free credits to start. Get Photo Gotcha on the App Store and Google Play, or try it in your browser." />
+  <meta property="twitter:image" content="https://sparklingwill.com/img/show-snow.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,11 +32,14 @@
   <script src="/pixel.js"></script>
 
   <!--
-    The shareable "get the app" page for ads, bios and posts: the result, plus
-    all three ways in. Unlike /get it never redirects. Platform detection
-    mirrors platformFor in src/install.js and only names the ViewContent
-    event; the badges stay in Apple's required order (App Store first) on
-    every device. ?ref / ?pt / ?ct / ?mt follow /get's rules.
+    The shareable "get the app" page for ads, bios and posts: three results,
+    plus all three ways in. Unlike /get it never redirects. Platform detection
+    mirrors platformFor in src/install.js. Phones and tablets (and no-JS
+    visitors) get the store badges first with the browser app as a text link;
+    desktop gets the browser app as the primary button, badges after. The
+    badges stay in Apple's required order (App Store first) everywhere.
+    ?ref / ?pt / ?ct / ?mt follow /get's rules. ?src=<slug> pings the
+    /go/<slug> click beacon once (allowlisted slugs only, no cookies).
   -->
   <script>
     (function () {
@@ -46,9 +49,23 @@
       // iPadOS 13+ reports a desktop Safari UA; the touch points give it away.
       var ios = !android && (/iphone|ipod|ipad/.test(ua) || (/macintosh/.test(ua) && touch > 1));
 
+      if (!android && !ios) document.documentElement.classList.add('desktop');
+
       if (typeof swTrack === 'function') {
         swTrack('ViewContent', { content_name: 'download_' + (android ? 'android' : ios ? 'ios' : 'desktop') });
       }
+
+      // Per-channel click beacon. Same allowlist as the server's /go/:slug;
+      // anything else sends nothing. Failures are silent by design.
+      try {
+        var src = new URLSearchParams(location.search).get('src');
+        var slugs = ['hn', 'r-side', 'r-ios', 'r-and', 'yt-hub', 'yt', 'tt', 'alt', 'saashub', 'ph', 'pin'];
+        if (src && slugs.indexOf(src) !== -1 && typeof fetch === 'function') {
+          fetch('https://api-photo.sparklingwill.com/go/' + src + '?b=1', {
+            mode: 'no-cors', keepalive: true, credentials: 'omit', cache: 'no-store'
+          }).catch(function () {});
+        }
+      } catch (err) { /* beacon is best-effort */ }
 
       // Delegated and fire-and-forget: navigation is never held for the pixel.
       document.addEventListener('click', function (e) {
@@ -96,7 +113,7 @@
       text-align: center;
     }
 
-    main { max-width: 26rem; margin: 0 auto; }
+    main { max-width: 30rem; margin: 0 auto; }
     p { margin: 0; }
 
     .kicker {
@@ -114,27 +131,31 @@
       margin: 0.3rem 0 0.1rem;
     }
 
-    .tagline { font-size: 1.25rem; color: var(--vermilion); }
+    .tagline { font-size: 1.15rem; line-height: 1.4; color: var(--vermilion); }
 
-    figure { margin: 1.8rem auto 0; width: min(78%, 19rem); }
-
-    .polaroid {
-      background: var(--frame);
-      padding: 4% 4% 14%;
-      box-shadow: 0 10px 32px rgba(38, 34, 28, 0.2);
-      transform: rotate(-2deg);
+    /* Three results at one shared height: each card grows by its image's
+       aspect ratio, so they line up at any width. */
+    .showcase {
+      display: flex;
+      gap: 16px;
+      margin: 1.6rem 4px 1.4rem;
+      padding: 0;
+      list-style: none;
     }
-
-    .polaroid img { display: block; width: 100%; height: auto; }
-
-    figcaption {
-      margin-top: 0.9rem;
-      font-size: 0.9rem;
+    .showcase li { flex: var(--ar) 1 0; min-width: 0; }
+    .showcase figure { margin: 0; }
+    .showcase .frame {
+      /* The white border is a shadow ring, not padding, so it adds no width
+         and the three heights stay equal. */
+      box-shadow: 0 0 0 4px var(--frame), 0 6px 18px rgba(38, 34, 28, 0.18);
+    }
+    .showcase img { display: block; width: 100%; height: auto; }
+    .showcase figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
       font-style: italic;
       color: var(--ink-soft);
     }
-
-    .free { margin: 1.4rem 0 1.2rem; font-size: 1.05rem; }
 
     .ctas {
       display: flex;
@@ -143,20 +164,6 @@
       gap: 0.8rem;
     }
 
-    .pill {
-      display: inline-block;
-      border: 1px solid var(--vermilion);
-      background: var(--vermilion);
-      color: var(--frame);
-      border-radius: 999px;
-      padding: 0.6rem 1.8rem;
-      font-size: 1.1rem;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-    }
-
-    .pill:hover { filter: brightness(1.08); }
-
     /* Official badges: artwork untouched, both 48px tall, 12px (1/4 height)
        of clear space. They may wrap on narrow phones but never shrink. */
     .store-badges {
@@ -164,11 +171,34 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin-top: 4px;
     }
     .store-badges a { display: block; line-height: 0; }
     .store-badges a:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 4px; }
     .store-badges img { display: block; height: 48px; width: auto; }
+
+    /* Phones: the browser app is a secondary text link under the badges. */
+    .web { display: flex; flex-direction: column; align-items: center; }
+    .web a {
+      color: var(--vermilion);
+      font-size: 1.1rem;
+      padding: 0.5rem 0.75rem;
+    }
+    .web-note { font-size: 0.9rem; color: var(--ink-soft); }
+
+    /* Desktop: the browser app is the primary button, badges follow. */
+    .desktop .web { order: -1; }
+    .desktop .web a {
+      display: inline-block;
+      border: 1px solid var(--vermilion);
+      background: var(--vermilion);
+      color: var(--frame);
+      border-radius: 999px;
+      padding: 0.6rem 1.8rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .desktop .web a:hover { filter: brightness(1.08); }
+    .desktop .web-note { display: none; }
 
     footer { margin-top: 2.4rem; font-size: 0.9rem; color: var(--ink-soft); }
     footer a { color: inherit; margin: 0 0.4rem; }
@@ -179,20 +209,30 @@
   <main>
     <p class="kicker">Sparklingwill presents</p>
     <h1>Photo Gotcha</h1>
-    <p class="tagline">Your photos, painted into a moment.</p>
+    <p class="tagline">14+ editorial styles. No prompts. No subscription required. Free credits to start.</p>
 
-    <figure>
-      <div class="polaroid">
-        <img src="/img/result-polaroid.jpg" alt="A polaroid generated by Photo Gotcha" width="750" height="1000"
-          loading="eager" />
-      </div>
-      <figcaption>generated by Photo Gotcha from two photos</figcaption>
-    </figure>
-
-    <p class="free">Free to start. Free credits when you sign up, no card needed.</p>
+    <ul class="showcase">
+      <li style="--ar: 0.75">
+        <figure>
+          <div class="frame"><img src="/img/show-snow.jpg" alt="Snow style, generated by Photo Gotcha" width="540" height="720" loading="eager" /></div>
+          <figcaption>Snow</figcaption>
+        </figure>
+      </li>
+      <li style="--ar: 0.75">
+        <figure>
+          <div class="frame"><img src="/img/show-rembrandt.jpg" alt="Rembrandt style, generated by Photo Gotcha" width="540" height="720" loading="eager" /></div>
+          <figcaption>Rembrandt</figcaption>
+        </figure>
+      </li>
+      <li style="--ar: 0.6">
+        <figure>
+          <div class="frame"><img src="/img/show-mystic.jpg" alt="Mystic style, generated by Photo Gotcha" width="432" height="720" loading="eager" /></div>
+          <figcaption>Mystic</figcaption>
+        </figure>
+      </li>
+    </ul>
 
     <div class="ctas">
-      <a class="pill" href="/app/" data-track="web_app">Try it in your browser</a>
       <div class="store-badges">
         <a id="app-store-link" href="https://apps.apple.com/us/app/photo-gotcha/id6801330867" data-track="app_store">
           <img src="/img/badges/app-store-en.svg" alt="Download on the App Store" width="120" height="40" />
@@ -202,6 +242,10 @@
           <img src="/img/badges/google-play-en.png" alt="Get it on Google Play" width="564" height="168" />
         </a>
       </div>
+      <p class="web">
+        <a href="/app/" data-track="web_app">Try it in your browser</a>
+        <span class="web-note">Opens best in Safari or Chrome</span>
+      </p>
     </div>
   </main>
 
