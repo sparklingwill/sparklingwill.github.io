@@ -31,11 +31,12 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.fade-in').forEach((el) => io.observe(el));
 
-// Hero: paint the generated polaroid from its basic colors, looping.
+// Hero: paint the generated photo (Snow, an iOS-available style) from its
+// basic colors, looping.
 const canvas = document.getElementById('paint-canvas');
 const toggle = document.getElementById('motion-toggle');
 const img = new Image();
-img.src = '/img/result-polaroid.jpg';
+img.src = '/img/hero-snow.jpg';
 img.onload = () => {
   const paper = getComputedStyle(document.body).backgroundColor;
   const loop = startPaintLoop(canvas, img, paper, { autoplay: false });
