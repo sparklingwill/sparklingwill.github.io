@@ -31,7 +31,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <script src="/pixel.js"></script>
 
   <!--
     The shareable "get the app" page for ads, bios and posts: three results,
@@ -53,10 +52,6 @@
 
       if (!android && !ios) document.documentElement.classList.add('desktop');
 
-      if (typeof swTrack === 'function') {
-        swTrack('ViewContent', { content_name: 'download_' + (android ? 'android' : ios ? 'ios' : 'desktop') });
-      }
-
       // Per-channel click beacon. Same allowlist as the server's /go/:slug;
       // anything else sends nothing. Failures are silent by design.
       try {
@@ -68,12 +63,6 @@
           }).catch(function () {});
         }
       } catch (err) { /* beacon is best-effort */ }
-
-      // Delegated and fire-and-forget: navigation is never held for the pixel.
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[data-track]');
-        if (a && typeof swTrack === 'function') swTrack('ClickButton', { content_name: a.getAttribute('data-track') });
-      });
 
       document.addEventListener('DOMContentLoaded', function () {
         var params = new URLSearchParams(location.search);
