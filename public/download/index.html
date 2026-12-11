@@ -39,8 +39,10 @@
     visitors) get the store badges first with the browser app as a text link;
     desktop gets the browser app as the primary button, badges after. The
     badges stay in Apple's required order (App Store first) everywhere.
-    ?ref / ?pt / ?ct / ?mt follow /get's rules. ?src=<slug> pings the
-    /go/<slug> click beacon once (allowlisted slugs only, no cookies).
+    ?ref / ?pt / ?ct / ?mt follow /get's rules. ?src=<slug> (allowlisted
+    slugs only) points the browser link at /app/?src=<slug> and pings the
+    /go/<slug> click beacon once, no cookies, skipped when r=1 says the
+    /go redirect already logged it.
   -->
   <script>
     (function () {
@@ -52,15 +54,23 @@
 
       if (!android && !ios) document.documentElement.classList.add('desktop');
 
-      // Per-channel click beacon. Same allowlist as the server's /go/:slug;
-      // anything else sends nothing. Failures are silent by design.
+      // Per-channel campaign slug. Same allowlist as the server's /go/:slug;
+      // anything else is ignored. The beacon fires once per landing, except
+      // when r=1 is present: that visit came through the /go/<slug> redirect,
+      // which already logged the click. Failures are silent by design.
+      var slug = null;
       try {
-        var src = new URLSearchParams(location.search).get('src');
-        var slugs = ['hn', 'r-side', 'r-ios', 'r-and', 'yt-hub', 'yt', 'tt', 'alt', 'saashub', 'ph', 'pin'];
-        if (src && slugs.indexOf(src) !== -1 && typeof fetch === 'function') {
-          fetch('https://api-photo.sparklingwill.com/go/' + src + '?b=1', {
-            mode: 'no-cors', keepalive: true, credentials: 'omit', cache: 'no-store'
-          }).catch(function () {});
+        var q0 = new URLSearchParams(location.search);
+        var src = q0.get('src');
+        var slugs = ['hn', 'r-side', 'r-ios', 'r-and', 'yt-hub', 'yt', 'tt', 'alt', 'saashub', 'ph', 'pin',
+          'share', 'gads-pet', 'gads-painting'];
+        if (src && slugs.indexOf(src) !== -1) {
+          slug = src;
+          if (q0.get('r') !== '1' && typeof fetch === 'function') {
+            fetch('https://api-photo.sparklingwill.com/go/' + slug + '?b=1', {
+              mode: 'no-cors', keepalive: true, credentials: 'omit', cache: 'no-store'
+            }).catch(function () {});
+          }
         }
       } catch (err) { /* beacon is best-effort */ }
 
@@ -79,6 +89,8 @@
         var q = apple.toString();
         var as = document.getElementById('app-store-link');
         if (as && q) as.href += '?' + q;
+        var web = document.getElementById('web-link');
+        if (web && slug) web.setAttribute('href', '/app/?src=' + encodeURIComponent(slug));
       });
     })();
   </script>
@@ -228,16 +240,15 @@
 
     <div class="ctas">
       <div class="store-badges">
-        <a id="app-store-link" href="https://apps.apple.com/us/app/photo-gotcha/id6801330867" data-track="app_store">
+        <a id="app-store-link" href="https://apps.apple.com/us/app/photo-gotcha/id6801330867">
           <img src="/img/badges/app-store-en.svg" alt="Download on the App Store" width="120" height="40" />
         </a>
-        <a id="play-link" href="https://play.google.com/store/apps/details?id=com.sparklingwill.photogotcha"
-          data-track="google_play">
+        <a id="play-link" href="https://play.google.com/store/apps/details?id=com.sparklingwill.photogotcha">
           <img src="/img/badges/google-play-en.png" alt="Get it on Google Play" width="564" height="168" />
         </a>
       </div>
       <p class="web">
-        <a href="/app/" data-track="web_app">Try it in your browser</a>
+        <a id="web-link" href="/app/">Try it in your browser</a>
         <span class="web-note">Opens best in Safari or Chrome</span>
       </p>
     </div>
