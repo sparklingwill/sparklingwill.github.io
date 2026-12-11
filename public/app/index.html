@@ -13,8 +13,8 @@
   <script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" async defer></script>
   <!-- Ad measurement, served by the site root; a no-op until a pixel id is set there. -->
   <script src="/pixel.js"></script>
-  <script type="module" crossorigin src="/app/assets/index-BkXZs5l3.js"></script>
-  <link rel="stylesheet" crossorigin href="/app/assets/index-Cml6PxZl.css">
+  <script type="module" crossorigin src="/app/assets/index-Hvq_1v67.js"></script>
+  <link rel="stylesheet" crossorigin href="/app/assets/index-LsPTITGy.css">
 </head>
 <body>
   <nav class="topnav">
@@ -40,6 +40,11 @@
       <h1 data-i18n="app.title">Photo Gotcha</h1>
       <p class="tagline" data-i18n="app.tagline"></p>
       <p class="lead" data-i18n="auth.lead"></p>
+      <ul class="style-strip">
+        <li><img src="/app/preview/snow.jpg" alt="Snow style portrait" width="360" height="480" /><span>Snow</span></li>
+        <li><img src="/app/preview/rembrandt.jpg" alt="Rembrandt style portrait" width="360" height="480" /><span>Rembrandt</span></li>
+        <li><img src="/app/preview/artprint.jpg" alt="Art Print style portrait" width="480" height="480" /><span>Art Print</span></li>
+      </ul>
       <div id="google-btn" class="signin-btn"></div>
       <button id="apple-btn" class="apple-btn" hidden>
         <span aria-hidden="true"></span><span data-i18n="auth.continueApple"></span>
@@ -81,6 +86,12 @@
       <div class="block">
         <div class="block-label"><span data-i18n="input.tray"></span></div>
         <div id="slots" class="slots"></div>
+        <div id="slot-callout" class="slot-callout" role="alert" hidden>
+          <div data-i18n="gen.notPet"></div>
+          <div class="row">
+            <button id="change-photo-btn" class="pill vermilion" data-i18n="gen.changePhoto"></button>
+          </div>
+        </div>
         <a id="sample-link" class="hint-link" target="_blank" rel="noopener" data-i18n="input.sampleLink" hidden></a>
       </div>
 
@@ -134,6 +145,10 @@
           <button id="share-btn" class="pill" data-i18n="out.share" hidden></button>
           <a id="open-btn" class="pill" target="_blank" rel="noopener" data-i18n="out.openFull"></a>
           <button id="report-btn" class="pill" data-i18n="report.btn"></button>
+        </div>
+        <div id="low-line" class="low-line" hidden>
+          <span data-i18n="credits.oneLeft"></span>
+          <button id="low-get-credits-btn" class="pill" data-i18n="store.title"></button>
         </div>
         <p id="output-hint" class="soft" hidden></p>
       </div>
@@ -190,9 +205,13 @@
 
   <!-- Store dialog -->
   <dialog id="store-dialog">
-    <h2 data-i18n="store.title"></h2>
+    <div class="dialog-head">
+      <h2 data-i18n="store.title"></h2>
+      <button id="store-close" class="close-x" aria-label="Close">&#x2715;</button>
+    </div>
     <p class="soft"><span data-i18n="store.subtitle"></span> <span id="store-balance"></span></p>
     <div id="store-products" class="store-products"></div>
+    <button id="store-buy" class="pill vermilion buy-main" hidden></button>
     <p id="store-note" class="store-note" data-i18n="store.webNote"></p>
     <div class="row">
       <a id="store-play" class="pill" target="_blank" rel="noopener" data-i18n="store.getPlay"></a>
